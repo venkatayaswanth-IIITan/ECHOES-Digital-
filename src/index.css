@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(176, 146, 100, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(176, 146, 100, 0.45);
+  }
+}
+
+/* Glassmorphism & custom utility classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 220, 207, 0.65);
+}
+
+.glass-panel-dark {
+  background: rgba(26, 24, 22, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(66, 55, 45, 0.45);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #B09264 0%, #7A6856 50%, #B09264 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.editorial-shadow {
+  box-shadow: 0 10px 30px -10px rgba(42, 34, 28, 0.08), 0 20px 40px -15px rgba(176, 146, 100, 0.05);
+}
+
+.editorial-card {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(42, 34, 28, 0.12);
+}
+
+/* Ambient glow & ripple */
+@keyframes rippleEffect {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.animate-memory-ripple {
+  animation: rippleEffect 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.animate-memory-ripple-delayed {
+  animation: rippleEffect 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 1.75s;
+}
